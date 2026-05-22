@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinanzasBC — Educación Financiera para Bachillerato</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0B1521;
+  --ink-mid: #162337;
+  --ink-soft: #1E3250;
+  --green: #05C48A;
+  --green-pale: rgba(5,196,138,0.1);
+  --green-line: rgba(5,196,138,0.25);
+  --sand: #F5F0E8;
+  --sand-dark: #EBE4D6;
+  --text: #1A2E45;
+  --muted: #5E7A96;
+  --muted-light: #8BA4BC;
+  --white: #FFFFFF;
+  --rule: rgba(26,46,69,0.12);
+  --rule-dark: rgba(5,196,138,0.2);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--sand);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(245,240,232,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--rule);
+  padding: 0 6%;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.nav-logo .dot { color: var(--green); }
+
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover { color: var(--text); }
+
+.nav-tag {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--muted);
+  border: 1px solid var(--rule); padding: 0.3rem 0.8rem; border-radius: 4px;
+}
+
+.hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+.hamburger span { width: 22px; height: 1.5px; background: var(--ink); }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  background: var(--ink);
+  padding: 100px 6% 80px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* BG texture */
+#hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(5,196,138,0.04) 60px),
+    repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(5,196,138,0.04) 60px);
+  pointer-events: none;
+}
+
+.hero-left { position: relative; z-index: 1; }
+
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+
+.eyebrow-line { width: 32px; height: 2px; background: var(--green); }
+
+.eyebrow-text {
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--green);
+}
+
+h1.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 4.5vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  color: var(--white);
+  margin-bottom: 1.8rem;
+}
+
+h1.hero-title em {
+  font-style: italic;
+  color: var(--green);
+}
+
+.hero-lead {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.55);
+  font-weight: 300;
+  max-width: 460px;
+  margin-bottom: 2.5rem;
+}
+
+.hero-scroll {
+  display: flex; align-items: center; gap: 1rem;
+  color: rgba(255,255,255,0.35);
+  font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase;
+  animation: fadeIn 1.5s 1s ease both;
+}
+
+.hero-scroll-line {
+  width: 1px; height: 48px;
+  background: linear-gradient(180deg, var(--green) 0%, transparent 100%);
+  animation: scrollPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 1; transform: scaleY(1); }
+  50% { opacity: 0.4; transform: scaleY(0.7); }
+}
+
+/* ─── HERO RIGHT: STAT PANEL ─── */
+.hero-right {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; gap: 1rem;
+}
+
+.stat-block {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px;
+  padding: 1.5rem 1.8rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+
+.stat-block:hover { border-color: var(--green-line); }
+
+.stat-block-accent {
+  background: var(--green);
+  color: var(--ink) !important;
+  border-color: var(--green);
+}
+
+.stat-block-accent * { color: var(--ink) !important; }
+
+.stat-block::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--green);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.stat-block:hover::before { opacity: 1; }
+.stat-block-accent::before { opacity: 1; }
+
+.sb-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted-light); margin-bottom: 0.4rem; }
+.sb-value { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 900; color: var(--white); line-height: 1; }
+.sb-desc { font-size: 0.82rem; color: rgba(255,255,255,0.45); margin-top: 0.4rem; font-weight: 300; }
+
+.stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.sb-mini { padding: 1.2rem 1.5rem; }
+.sb-mini .sb-value { font-size: 1.8rem; }
+
+/* ─── INTRO STRIP ─── */
+.intro-strip {
+  background: var(--green);
+  padding: 1.2rem 6%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.strip-item {
+  display: flex; align-items: center; gap: 0.7rem;
+  font-size: 0.88rem; font-weight: 600; color: var(--ink);
+}
+
+.strip-dot { width: 6px; height: 6px; background: var(--ink); border-radius: 50%; opacity: 0.4; }
+
+/* ─── SECTIONS ─── */
+section { padding: 80px 6%; }
+
+.section-rule {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.rule-line { flex: 1; height: 1px; background: var(--rule); }
+.rule-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+
+.section-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: var(--ink);
+  margin-bottom: 0.8rem;
+}
+
+.section-intro {
+  font-size: 1rem;
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.7;
+  max-width: 540px;
+  margin-bottom: 3.5rem;
+}
+
+/* ─── WHY SECTION: BIG EDITORIAL LAYOUT ─── */
+#por-que { background: var(--white); }
+
+.why-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.why-body h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 1rem;
+  color: var(--ink);
+}
+
+.why-body p {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+  font-weight: 300;
+}
+
+.pullquote {
+  border-left: 3px solid var(--green);
+  padding: 1rem 1.5rem;
+  margin: 2rem 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.5;
+  background: var(--green-pale);
+  border-radius: 0 8px 8px 0;
+}
+
+.why-sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.sidebar-fact {
+  padding: 1.4rem;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  position: relative;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.sidebar-fact:hover {
+  border-color: var(--green-line);
+  box-shadow: 0 4px 20px rgba(5,196,138,0.06);
+}
+
+.fact-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--green);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.fact-text { font-size: 0.88rem; color: var(--muted); line-height: 1.6; font-weight: 400; }
+.fact-source { font-size: 0.68rem; color: var(--muted-light); margin-top: 0.5rem; letter-spacing: 0.5px; }
+
+/* ─── TEMAS: EDITORIAL ACCORDION ─── */
+#temas { background: var(--sand); }
+
+.topics-table { border-top: 2px solid var(--ink); }
+
+.topic-row {
+  border-bottom: 1px solid var(--rule);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.topic-header {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.4rem 0;
+  transition: color 0.2s;
+}
+
+.topic-header:hover .topic-title { color: var(--green); }
+
+.topic-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--muted-light);
+  font-style: italic;
+}
+
+.topic-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  transition: color 0.2s;
+}
+
+.topic-tag {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--muted);
+  background: var(--sand-dark);
+  padding: 0.25rem 0.7rem; border-radius: 4px;
+}
+
+.topic-expand {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  color: var(--muted);
+  transition: transform 0.3s, background 0.2s, border-color 0.2s;
+  flex-shrink: 0;
+}
+
+.topic-row.open .topic-expand {
+  transform: rotate(45deg);
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--ink);
+}
+
+.topic-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+.topic-row.open .topic-content { max-height: 500px; }
+
+.topic-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  padding: 0 0 2rem 56px;
+}
+
+.topic-desc {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+.topic-points { display: flex; flex-direction: column; gap: 0.6rem; }
+
+.topic-point {
+  display: flex; align-items: flex-start; gap: 0.7rem;
+  font-size: 0.85rem; color: var(--text);
+}
+
+.tp-bullet {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green); margin-top: 0.45rem; flex-shrink: 0;
+}
+
+/* ─── SIMULADORES ─── */
+#simuladores { background: var(--ink); color: var(--white); }
+
+#simuladores .section-headline { color: var(--white); }
+#simuladores .section-intro { color: rgba(255,255,255,0.45); }
+#simuladores .rule-label { color: rgba(255,255,255,0.3); }
+#simuladores .rule-line { background: rgba(255,255,255,0.08); }
+
+.sim-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.sim-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 2rem;
+  transition: border-color 0.3s;
+}
+
+.sim-card:hover { border-color: var(--green-line); }
+
+.sim-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.4rem;
+}
+
+.sim-card-sub { font-size: 0.8rem; color: rgba(255,255,255,0.35); margin-bottom: 1.5rem; font-weight: 300; }
+
+.field-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 0.4rem; }
+
+.field-input {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  color: var(--white);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  margin-bottom: 1rem;
+  transition: border-color 0.2s;
+}
+
+.field-input:focus { border-color: var(--green); }
+.field-input::placeholder { color: rgba(255,255,255,0.2); }
+
+.field-range {
+  -webkit-appearance: none;
+  width: 100%; height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px; outline: none;
+  margin-bottom: 0.3rem;
+}
+
+.field-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--green); cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(5,196,138,0.2);
+}
+
+.range-row { display: flex; justify-content: space-between; font-size: 0.68rem; color: rgba(255,255,255,0.25); margin-bottom: 1rem; }
+
+.sim-result-box {
+  background: rgba(5,196,138,0.08);
+  border: 1px solid var(--green-line);
+  border-radius: 12px;
+  padding: 1.2rem;
+  margin-top: 0.5rem;
+}
+
+.srb-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--green); margin-bottom: 0.3rem; }
+
+.srb-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 900;
+  color: var(--white); line-height: 1;
+}
+
+.srb-breakdown { margin-top: 0.8rem; display: flex; flex-direction: column; gap: 0.4rem; }
+
+.srb-row { display: flex; justify-content: space-between; font-size: 0.75rem; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 0.4rem; }
+.srb-key { color: rgba(255,255,255,0.4); }
+.srb-val { color: var(--white); font-weight: 600; }
+.srb-val.g { color: var(--green); }
+
+.sim-btn {
+  width: 100%;
+  background: var(--green);
+  color: var(--ink);
+  border: none; cursor: pointer;
+  padding: 0.75rem; border-radius: 10px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.88rem; font-weight: 700;
+  margin-top: 0.8rem;
+  transition: opacity 0.2s;
+}
+
+.sim-btn:hover { opacity: 0.88; }
+
+/* ─── INFOGRAFIA ─── */
+#infografia { background: var(--white); }
+
+.info-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+/* PIE CHART SVG */
+.chart-wrap { position: relative; display: flex; align-items: center; gap: 2rem; }
+
+.pie-legend { display: flex; flex-direction: column; gap: 0.8rem; }
+
+.legend-item { display: flex; align-items: center; gap: 0.7rem; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.legend-label { font-size: 0.82rem; color: var(--muted); }
+.legend-pct { font-size: 0.82rem; font-weight: 700; color: var(--ink); margin-left: auto; }
+
+.info-points { display: flex; flex-direction: column; gap: 2rem; }
+
+.info-point { display: grid; grid-template-columns: 48px 1fr; gap: 1.2rem; align-items: start; }
+
+.ip-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem; font-weight: 900;
+  color: var(--green); line-height: 1;
+}
+
+.ip-title { font-size: 1rem; font-weight: 600; color: var(--ink); margin-bottom: 0.3rem; }
+.ip-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+/* ─── NOTICIAS ─── */
+#noticias { background: var(--sand); }
+
+.news-layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 3rem;
+}
+
+.news-main { display: flex; flex-direction: column; gap: 2.5rem; }
+
+.news-article {
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.news-article:last-child { border-bottom: none; padding-bottom: 0; }
+
+.art-meta { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem; }
+
+.art-cat {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--green);
+}
+
+.art-sep { width: 3px; height: 3px; background: var(--muted-light); border-radius: 50%; }
+
+.art-date { font-size: 0.72rem; color: var(--muted-light); font-weight: 400; }
+
+.art-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem; font-weight: 700;
+  color: var(--ink); line-height: 1.3;
+  margin-bottom: 0.7rem;
+  transition: color 0.2s;
+  cursor: pointer;
+}
+
+.art-title:hover { color: var(--green); }
+
+.art-excerpt { font-size: 0.88rem; line-height: 1.75; color: var(--muted); font-weight: 300; }
+
+.art-read-more {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.8rem; font-weight: 600; color: var(--green);
+  text-decoration: none; margin-top: 0.8rem;
+  transition: gap 0.2s;
+  cursor: pointer;
+}
+
+.art-read-more:hover { gap: 0.7rem; }
+
+/* Sidebar */
+.news-sidebar { display: flex; flex-direction: column; gap: 0; border-left: 1px solid var(--rule); padding-left: 3rem; }
+
+.sidebar-title { font-family: 'Playfair Display', serif; font-size: 0.9rem; font-weight: 700; color: var(--ink); margin-bottom: 1.5rem; }
+
+.news-brief {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+  cursor: pointer;
+}
+
+.news-brief:last-child { border-bottom: none; }
+
+.nb-cat { font-size: 0.65rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--green); margin-bottom: 0.3rem; }
+
+.nb-title {
+  font-size: 0.88rem; font-weight: 600; color: var(--ink);
+  line-height: 1.4; transition: color 0.2s;
+}
+
+.news-brief:hover .nb-title { color: var(--green); }
+.nb-meta { font-size: 0.7rem; color: var(--muted-light); margin-top: 0.3rem; }
+
+/* ─── HABITOS ─── */
+#habitos { background: var(--ink); color: var(--white); }
+#habitos .section-headline { color: var(--white); }
+#habitos .section-intro { color: rgba(255,255,255,0.45); }
+#habitos .rule-label { color: rgba(255,255,255,0.3); }
+#habitos .rule-line { background: rgba(255,255,255,0.08); }
+
+.habitos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.habito-cell {
+  background: var(--ink);
+  padding: 2.5rem 2rem;
+  transition: background 0.3s;
+}
+
+.habito-cell:hover { background: var(--ink-mid); }
+
+.hc-icon { font-size: 2rem; margin-bottom: 1rem; }
+
+.hc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 700;
+  color: var(--white); margin-bottom: 0.7rem;
+}
+
+.hc-text { font-size: 0.85rem; line-height: 1.7; color: rgba(255,255,255,0.45); font-weight: 300; }
+
+.hc-rule {
+  width: 24px; height: 2px;
+  background: var(--green);
+  margin-bottom: 1rem;
+}
+
+/* ─── FRASE FINAL ─── */
+#frase {
+  background: var(--green);
+  padding: 80px 6%;
+  text-align: center;
+}
+
+.frase-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 900;
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.15;
+  max-width: 800px;
+  margin: 0 auto 1.5rem;
+  letter-spacing: -1px;
+}
+
+.frase-attr {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(11,21,33,0.55);
+  letter-spacing: 1px;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: #060D18;
+  padding: 4rem 6% 2rem;
+  color: rgba(255,255,255,0.5);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; font-weight: 900;
+  color: var(--white); text-decoration: none;
+  display: block; margin-bottom: 1rem;
+}
+
+.footer-tagline { font-size: 0.85rem; line-height: 1.7; font-weight: 300; max-width: 260px; }
+
+.footer-col-title {
+  font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.25); margin-bottom: 1.2rem;
+}
+
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+.footer-links a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+.footer-links a:hover { color: var(--green); }
+
+.social-row { display: flex; gap: 0.6rem; margin-top: 1.2rem; }
+.soc-btn {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.soc-btn:hover { background: var(--green-pale); border-color: var(--green-line); }
+
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem;
+}
+
+.footer-bottom p { font-size: 0.78rem; }
+.footer-bottom-links { display: flex; gap: 1.5rem; }
+.footer-bottom-links a { font-size: 0.78rem; color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.2s; }
+.footer-bottom-links a:hover { color: var(--white); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.vis { opacity: 1; transform: none; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  #hero { grid-template-columns: 1fr; gap: 2.5rem; }
+  .why-grid, .info-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+  .sim-layout { grid-template-columns: 1fr; }
+  .news-layout { grid-template-columns: 1fr; }
+  .news-sidebar { border-left: none; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 2rem; }
+  .habitos-grid { grid-template-columns: 1fr 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 64px; left: 0; right: 0; background: rgba(245,240,232,0.98); padding: 1.5rem 6%; border-bottom: 1px solid var(--rule); gap: 1rem; }
+  .hamburger { display: flex; }
+  .nav-tag { display: none; }
+  section { padding: 60px 5%; }
+  #hero { padding: 90px 5% 60px; }
+  .topic-inner { grid-template-columns: 1fr; gap: 1rem; padding-left: 0; }
+  .habitos-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+  .stat-row { grid-template-columns: 1fr; }
+  h1.hero-title { font-size: 2.6rem; }
+  .frase-quote { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Finanzas<span class="dot">.</span>BC</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#por-que">¿Por qué importa?</a></li>
+    <li><a href="#temas">Temas</a></li>
+    <li><a href="#simuladores">Simuladores</a></li>
+    <li><a href="#noticias">Noticias</a></li>
+  </ul>
+  <div class="nav-tag">Para bachillerato</div>
+  <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Educación financiera · Bachillerato</span>
+    </div>
+
+    <h1 class="hero-title">
+      Aprende a manejar<br>tu dinero desde<br>el <em>colegio.</em>
+    </h1>
+
+    <p class="hero-lead">
+      La educación financiera que debería enseñarse en bachillerato. Conceptos claros, herramientas prácticas y datos reales para que tomes mejores decisiones económicas desde hoy.
+    </p>
+
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      Explorar contenido
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stat-block stat-block-accent reveal">
+      <div class="sb-label">Dato alarmante</div>
+      <div class="sb-value">76%</div>
+      <div class="sb-desc">de los jóvenes latinoamericanos no reciben ninguna educación financiera formal en el colegio.</div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-block sb-mini reveal" style="transition-delay:0.1s">
+        <div class="sb-label">Deuda promedio</div>
+        <div class="sb-value" style="color:#ffffff;">$4,200</div>
+        <div class="sb-desc">que acumula un joven de 25 años sin educación financiera.</div>
+      </div>
+      <div class="stat-block sb-mini reveal" style="transition-delay:0.15s">
+        <div class="sb-label">Ahorro potencial</div>
+        <div class="sb-value" style="color:var(--green);">×8</div>
+        <div class="sb-desc">más patrimonio a los 40 si se empieza a los 18.</div>
+      </div>
+    </div>
+
+    <div class="stat-block reveal" style="transition-delay:0.2s">
+      <div class="sb-label">Impacto del interés compuesto</div>
+      <div class="sb-value">$50/mes</div>
+      <div class="sb-desc">invertidos a los 16 años al 8% anual se convierten en más de <strong style="color:var(--green);">$250,000</strong> a los 65 años.</div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="intro-strip">
+  <div class="strip-item">📊 Finanzas personales</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">🏦 Sistema bancario</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">📈 Inversión básica</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">💡 Emprendimiento</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">🧮 Matemática financiera</div>
+</div>
+
+<!-- POR QUÉ -->
+<section id="por-que">
+  <div class="section-rule reveal"><div class="rule-line"></div><span class="rule-label">Por qué importa</span><div class="rule-line"></div></div>
+
+  <div class="why-grid">
+    <div class="why-body reveal">
+      <h3>El sistema educativo nos enseña álgebra, pero no cómo pagar una renta.</h3>
+      <p>La gran paradoja del sistema educativo moderno es que prepara a los jóvenes para resolver ecuaciones complejas, pero no para tomar una decisión tan cotidiana como elegir una cuenta bancaria, entender un contrato de arrendamiento o planificar cómo llegar a fin de mes.</p>
+
+      <div class="pullquote">"Un joven que aprende a gestionar su dinero antes de los 20 años tiene cuatro veces más probabilidades de alcanzar la independencia financiera."</div>
+
+      <p>La educación financiera no se trata de volverse millonario. Se trata de entender las reglas del juego económico en el que vivimos, para poder tomar decisiones informadas sobre el trabajo, el gasto, el ahorro y la inversión.</p>
+      <p>En Latinoamérica, el 60% de los adultos jóvenes reporta haber cometido errores financieros graves antes de los 30 años que podrían haberse evitado con conocimiento básico: tarjetas de crédito mal usadas, préstamos con tasas abusivas, ausencia total de ahorro.</p>
+    </div>
+
+    <div class="why-sidebar reveal" style="transition-delay:0.15s">
+      <div class="sidebar-fact">
+        <div class="fact-num">67%</div>
+        <div class="fact-text">de los adultos en Ecuador no puede cubrir un gasto imprevisto de $500 sin recurrir a un crédito o pedir prestado.</div>
+        <div class="fact-source">Fuente: Banco Central del Ecuador, 2024</div>
+      </div>
+      <div class="sidebar-fact">
+        <div class="fact-num">1 de 3</div>
+        <div class="fact-text">jóvenes entre 18 y 25 años ha caído en mora crediticia antes de cumplir los 27 años por desconocimiento del sistema financiero.</div>
+        <div class="fact-source">Fuente: FELABAN, 2024</div>
+      </div>
+      <div class="sidebar-fact">
+        <div class="fact-num">$12k</div>
+        <div class="fact-text">es la diferencia promedio de patrimonio neto a los 30 años entre una persona con y sin educación financiera básica.</div>
+        <div class="fact-source">Fuente: OCDE, Estudio de Literacidad Financiera</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMAS -->
+<section id="temas">
+  <div class="section-rule reveal"><div class="rule-line"></div><span class="rule-label">Temas esenciales</span><div class="rule-line"></div></div>
+  <h2 class="section-headline reveal">10 conceptos que<br>deberías dominar.</h2>
+  <p class="section-intro reveal">No es necesario ser economista. Estos son los temas fundamentales de finanzas personales que tienen impacto directo en tu vida cotidiana.</p>
+
+  <div class="topics-table reveal">
+
+    <div class="topic-row" onclick="toggleTopic(this)">
+      <div class="topic-header">
+        <span class="topic-num">01</span>
+        <span class="topic-title">Ahorro Inteligente</span>
+        <div style="display:flex;align-items:center;gap:0.8rem;">
+          <span class="topic-tag">Fundamentos</span>
+          <div class="topic-expand">+</div>
+        </div>
+      </div>
+      <div class="topic-content">
+        <div class="topic-inner">
+          <p class="topic-desc">Ahorrar no es simplemente "guardar lo que sobra". El ahorro inteligente implica establecer una cantidad fija antes de gastar, definir metas concretas y elegir el instrumento adecuado según el plazo. La regla básica: primero págate a ti mismo, luego gasta lo que queda.</p>
+          <div class="topic-points">
+            <div class="topic-point"><div class="tp-bullet"></div><span>El método "págate primero": destina un porcentaje fijo apenas recibes ingresos.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>Fondos de emergencia: deberías tener entre 3 y 6 meses de gastos guardados.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>Cuentas de ahorro con rendimiento: no todos los productos bancarios son iguales.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>Metas SMART aplicadas al dinero: específicas, medibles y con fecha límite.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-row" onclick="toggleTopic(this)">
+      <div class="topic-header">
+        <span class="topic-num">02</span>
+        <span class="topic-title">Presupuesto Personal</span>
+        <div style="display:flex;align-items:center;gap:0.8rem;">
+          <span class="topic-tag">Fundamentos</span>
+          <div class="topic-expand">+</div>
+        </div>
+      </div>
+      <div class="topic-content">
+        <div class="topic-inner">
+          <p class="topic-desc">Un presupuesto es un plan de acción para tu dinero. Sin él, el dinero "desaparece" sin que sepas exactamente cómo. El método 50/30/20 es el punto de partida: 50% en necesidades, 30% en deseos y 20% en ahorro e inversión.</p>
+          <div class="topic-points">
+            <div class="topic-point"><div class="tp-bullet"></div><span>Diferencia entre gastos fijos, variables y discrecionales.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>Cómo registrar ingresos y egresos con aplicaciones o una hoja simple.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>El método sobre (cash envelope) para controlar el gasto impulsivo.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>Revisión mensual: detectar fugas de dinero y ajustar el plan.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-row" onclick="toggleTopic(this)">
+      <div class="topic-header">
+        <span class="topic-num">03</span>
+        <span class="topic-title">Bancos y Tarjetas de Crédito</span>
+        <div style="display:flex;align-items:center;gap:0.8rem;">
+          <span class="topic-tag">Sistema Financiero</span>
+          <div class="topic-expand">+</div>
+        </div>
+      </div>
+      <div class="topic-content">
+        <div class="topic-inner">
+          <p class="topic-desc">El crédito es una herramienta, no un ingreso adicional. Entender cómo funcionan las tasas de interés, el mínimo de pago y el historial crediticio es esencial para no caer en la trampa del endeudamiento crónico que afecta a millones de jóvenes.</p>
+          <div class="topic-points">
+            <div class="topic-point"><div class="tp-bullet"></div><span>Qué es la tasa de interés efectiva anual (TEA) y cómo compararla.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>El pago mínimo: por qué es la opción más cara a largo plazo.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>Historial crediticio: cómo se construye y por qué importa.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>Tipos de cuentas bancarias y para qué sirve cada una.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-row" onclick="toggleTopic(this)">
+      <div class="topic-header">
+        <span class="topic-num">04</span>
+        <span class="topic-title">Inversiones Básicas</span>
+        <div style="display:flex;align-items:center;gap:0.8rem;">
+          <span class="topic-tag">Crecimiento</span>
+          <div class="topic-expand">+</div>
+        </div>
+      </div>
+      <div class="topic-content">
+        <div class="topic-inner">
+          <p class="topic-desc">Invertir no es solo para ricos. Con herramientas digitales actuales, puedes comenzar con pequeñas cantidades. Lo importante es entender la relación riesgo-rendimiento y el poder del tiempo como aliado gracias al interés compuesto.</p>
+          <div class="topic-points">
+            <div class="topic-point"><div class="tp-bullet"></div><span>Acciones, bonos y fondos indexados: diferencias básicas.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>El interés compuesto: la regla del 72 para estimar duplicación.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>Diversificación: no pongas todos los huevos en la misma canasta.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>Inflación: por qué el dinero guardado en efectivo pierde valor.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-row" onclick="toggleTopic(this)">
+      <div class="topic-header">
+        <span class="topic-num">05</span>
+        <span class="topic-title">Emprendimiento y Fuentes de Ingreso</span>
+        <div style="display:flex;align-items:center;gap:0.8rem;">
+          <span class="topic-tag">Ingresos</span>
+          <div class="topic-expand">+</div>
+        </div>
+      </div>
+      <div class="topic-content">
+        <div class="topic-inner">
+          <p class="topic-desc">Depender de una sola fuente de ingresos es uno de los riesgos financieros más grandes del siglo XXI. El emprendimiento —ya sea formal o informal— y la generación de ingresos pasivos son habilidades que pueden aprenderse desde bachillerato.</p>
+          <div class="topic-points">
+            <div class="topic-point"><div class="tp-bullet"></div><span>Diferencia entre ingreso activo y pasivo: tiempo vs. sistema.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>Modelo canvas simplificado para validar una idea de negocio.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>Freelancing y economía digital: cómo monetizar habilidades.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>Contabilidad básica para micro-emprendedores.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-row" onclick="toggleTopic(this)">
+      <div class="topic-header">
+        <span class="topic-num">06</span>
+        <span class="topic-title">Finanzas Digitales y Criptomonedas</span>
+        <div style="display:flex;align-items:center;gap:0.8rem;">
+          <span class="topic-tag">Tecnología</span>
+          <div class="topic-expand">+</div>
+        </div>
+      </div>
+      <div class="topic-content">
+        <div class="topic-inner">
+          <p class="topic-desc">El dinero está siendo redefinido por la tecnología. Billeteras digitales, pagos instantáneos y activos digitales son parte del ecosistema financiero actual. Entenderlos no implica invertir en ellos, sino saber cómo funcionan y cuáles son sus riesgos reales.</p>
+          <div class="topic-points">
+            <div class="topic-point"><div class="tp-bullet"></div><span>Qué es blockchain y cómo funciona de forma simplificada.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>Bitcoin, Ethereum y altcoins: diferencias y volatilidad.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>Fintech: aplicaciones que democratizan el acceso financiero.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>Estafas digitales más comunes: cómo identificarlas y evitarlas.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-row" onclick="toggleTopic(this)">
+      <div class="topic-header">
+        <span class="topic-num">07</span>
+        <span class="topic-title">Educación Tributaria</span>
+        <div style="display:flex;align-items:center;gap:0.8rem;">
+          <span class="topic-tag">Ciudadanía</span>
+          <div class="topic-expand">+</div>
+        </div>
+      </div>
+      <div class="topic-content">
+        <div class="topic-inner">
+          <p class="topic-desc">Los impuestos son la base del financiamiento del Estado. Saber qué son, cómo funcionan y cuáles te aplican como ciudadano —especialmente si tienes ingresos propios o un negocio— es una obligación cívica y una ventaja práctica.</p>
+          <div class="topic-points">
+            <div class="topic-point"><div class="tp-bullet"></div><span>IVA, impuesto a la renta y retenciones: conceptos básicos.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>El RUC y RISE en Ecuador: cuándo y cómo registrarse.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>Declaración de impuestos: qué es y cuándo aplica.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>Evasión vs. elusión: aspectos legales y éticos.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-row" onclick="toggleTopic(this)">
+      <div class="topic-header">
+        <span class="topic-num">08</span>
+        <span class="topic-title">Matemática Financiera</span>
+        <div style="display:flex;align-items:center;gap:0.8rem;">
+          <span class="topic-tag">Cálculo</span>
+          <div class="topic-expand">+</div>
+        </div>
+      </div>
+      <div class="topic-content">
+        <div class="topic-inner">
+          <p class="topic-desc">Las matemáticas que aprendiste en clase tienen aplicaciones concretas en la vida financiera. Saber calcular intereses, amortizaciones y el valor presente del dinero te permite evaluar si un préstamo, inversión o compra realmente vale la pena.</p>
+          <div class="topic-points">
+            <div class="topic-point"><div class="tp-bullet"></div><span>Interés simple vs. compuesto: fórmulas y ejemplos reales.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>Valor presente y valor futuro del dinero.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>Tablas de amortización: cómo se distribuyen tus pagos.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>La regla del 72 y otros atajos matemáticos útiles.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-row" onclick="toggleTopic(this)">
+      <div class="topic-header">
+        <span class="topic-num">09</span>
+        <span class="topic-title">Psicología del Dinero</span>
+        <div style="display:flex;align-items:center;gap:0.8rem;">
+          <span class="topic-tag">Mentalidad</span>
+          <div class="topic-expand">+</div>
+        </div>
+      </div>
+      <div class="topic-content">
+        <div class="topic-inner">
+          <p class="topic-desc">La mayor parte de los errores financieros no son matemáticos: son emocionales. El miedo, la codicia, la comparación social y los sesgos cognitivos distorsionan nuestras decisiones con el dinero más que cualquier falta de conocimiento técnico.</p>
+          <div class="topic-points">
+            <div class="topic-point"><div class="tp-bullet"></div><span>Sesgos cognitivos más comunes en finanzas: FOMO, sesgo de confirmación.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>El gasto emocional y cómo identificarlo en tu propio comportamiento.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>Presión social y consumismo: el costo de "parecer exitoso".</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>Gratificación diferida: la habilidad más valiosa en finanzas personales.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-row" onclick="toggleTopic(this)">
+      <div class="topic-header">
+        <span class="topic-num">10</span>
+        <span class="topic-title">Finanzas para la Vida Real</span>
+        <div style="display:flex;align-items:center;gap:0.8rem;">
+          <span class="topic-tag">Aplicación</span>
+          <div class="topic-expand">+</div>
+        </div>
+      </div>
+      <div class="topic-content">
+        <div class="topic-inner">
+          <p class="topic-desc">Teoría sin aplicación es conocimiento inerte. Este tema reúne las decisiones financieras concretas que enfrentarás en los próximos años: alquiler, primer empleo, seguro médico, préstamo estudiantil y planificación de largo plazo.</p>
+          <div class="topic-points">
+            <div class="topic-point"><div class="tp-bullet"></div><span>Cómo evaluar si conviene alquilar o comprar vivienda.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>Negociación salarial: por qué es una habilidad financiera.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>Seguros básicos: salud, vida y auto explicados sin tecnicismos.</span></div>
+            <div class="topic-point"><div class="tp-bullet"></div><span>Pensión y jubilación: aunque parece lejano, el tiempo es el factor clave.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SIMULADORES -->
+<section id="simuladores">
+  <div class="section-rule reveal"><div class="rule-line"></div><span class="rule-label">Herramientas interactivas</span><div class="rule-line"></div></div>
+  <h2 class="section-headline reveal">Calcula tu futuro<br>financiero.</h2>
+  <p class="section-intro reveal">Usa estas calculadoras para visualizar el impacto real de tus decisiones económicas cotidianas.</p>
+
+  <div class="sim-layout">
+
+    <!-- AHORRO -->
+    <div class="sim-card reveal">
+      <div class="sim-card-title">💰 Calculadora de Ahorro</div>
+      <div class="sim-card-sub">¿Cuánto acumulas si ahorras de forma constante?</div>
+
+      <div class="field-label">Ahorro mensual ($)</div>
+      <input class="field-input" type="number" id="a-monthly" value="100" oninput="calcA()">
+
+      <div class="field-label">Plazo: <strong id="a-label" style="color:var(--green)">12 meses</strong></div>
+      <input class="field-range" type="range" id="a-months" min="1" max="60" value="12" oninput="document.getElementById('a-label').textContent=this.value+' meses';calcA()">
+      <div class="range-row"><span>1 mes</span><span>60 meses</span></div>
+
+      <div class="field-label">Rendimiento anual (%)</div>
+      <input class="field-input" type="number" id="a-rate" value="5" min="0" max="50" oninput="calcA()">
+
+      <div class="sim-result-box">
+        <div class="srb-label">Total acumulado</div>
+        <div class="srb-value" id="a-total">$1,275</div>
+        <div class="srb-breakdown">
+          <div class="srb-row"><span class="srb-key">Aportado</span><span class="srb-val" id="a-contrib">$1,200</span></div>
+          <div class="srb-row"><span class="srb-key">Intereses ganados</span><span class="srb-val g" id="a-interest">$75</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERES COMPUESTO -->
+    <div class="sim-card reveal" style="transition-delay:0.1s">
+      <div class="sim-card-title">📈 Interés Compuesto</div>
+      <div class="sim-card-sub">El 8° milagro del mundo: el dinero que genera dinero.</div>
+
+      <div class="field-label">Capital inicial ($)</div>
+      <input class="field-input" type="number" id="ic-cap" value="1000" oninput="calcIC()">
+
+      <div class="field-label">Aporte mensual adicional ($)</div>
+      <input class="field-input" type="number" id="ic-monthly" value="50" oninput="calcIC()">
+
+      <div class="field-label">Tasa anual (%) &amp; Años: <strong id="ic-label" style="color:var(--green)">10 años</strong></div>
+      <input class="field-input" type="number" id="ic-rate" value="8" min="0" max="100" oninput="calcIC()" placeholder="Tasa %">
+      <input class="field-range" type="range" id="ic-years" min="1" max="40" value="10" oninput="document.getElementById('ic-label').textContent=this.value+' años';calcIC()">
+      <div class="range-row"><span>1 año</span><span>40 años</span></div>
+
+      <div class="sim-result-box">
+        <div class="srb-label">Valor futuro</div>
+        <div class="srb-value" id="ic-total">$14,486</div>
+        <div class="srb-breakdown">
+          <div class="srb-row"><span class="srb-key">Invertido</span><span class="srb-val" id="ic-inv">$7,000</span></div>
+          <div class="srb-row"><span class="srb-key">Generado</span><span class="srb-val g" id="ic-gen">$7,486</span></div>
+          <div class="srb-row"><span class="srb-key">Multiplicador</span><span class="srb-val g" id="ic-mult">×2.07</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRESTAMO -->
+    <div class="sim-card reveal" style="transition-delay:0.2s">
+      <div class="sim-card-title">🏦 Simulador de Préstamo</div>
+      <div class="sim-card-sub">Conoce el costo real de un crédito antes de tomarlo.</div>
+
+      <div class="field-label">Monto del préstamo ($)</div>
+      <input class="field-input" type="number" id="p-amount" value="5000" oninput="calcP()">
+
+      <div class="field-label">Tasa de interés anual (%)</div>
+      <input class="field-input" type="number" id="p-rate" value="12" min="0" max="100" oninput="calcP()">
+
+      <div class="field-label">Plazo: <strong id="p-label" style="color:var(--green)">24 meses</strong></div>
+      <input class="field-range" type="range" id="p-months" min="3" max="84" value="24" oninput="document.getElementById('p-label').textContent=this.value+' meses';calcP()">
+      <div class="range-row"><span>3 meses</span><span>84 meses</span></div>
+
+      <div class="sim-result-box">
+        <div class="srb-label">Cuota mensual</div>
+        <div class="srb-value" id="p-cuota">$235</div>
+        <div class="srb-breakdown">
+          <div class="srb-row"><span class="srb-key">Total a pagar</span><span class="srb-val" id="p-total">$5,640</span></div>
+          <div class="srb-row"><span class="srb-key">Costo del crédito</span><span class="srb-val" style="color:#FF7B7B" id="p-cost">$640</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- INFOGRAFIA -->
+<section id="infografia">
+  <div class="section-rule reveal"><div class="rule-line"></div><span class="rule-label">En números</span><div class="rule-line"></div></div>
+  <h2 class="section-headline reveal">¿Cómo usan el dinero<br>los jóvenes hoy?</h2>
+
+  <div class="info-layout">
+    <div class="chart-wrap reveal">
+      <svg viewBox="0 0 200 200" width="200" height="200" style="flex-shrink:0;">
+        <!-- Pie chart segments -->
+        <!-- Gastos: 48% -->
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#0B1521" stroke-width="36"
+          stroke-dasharray="211.2 439.8" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+        <!-- Alimentación: 22% -->
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#05C48A" stroke-width="36"
+          stroke-dasharray="96.8 554.2" stroke-dashoffset="-211.2" transform="rotate(-90 100 100)"/>
+        <!-- Transporte: 15% -->
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#1E3250" stroke-width="36"
+          stroke-dasharray="65.9 585.1" stroke-dashoffset="-308" transform="rotate(-90 100 100)"/>
+        <!-- Ahorro: 8% -->
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#3A7BD5" stroke-width="36"
+          stroke-dasharray="35.2 615.8" stroke-dashoffset="-373.9" transform="rotate(-90 100 100)"/>
+        <!-- Ocio: 7% -->
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#E8C84A" stroke-width="36"
+          stroke-dasharray="30.8 620.2" stroke-dashoffset="-409.1" transform="rotate(-90 100 100)"/>
+        <text x="100" y="95" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" font-weight="900" fill="#0B1521">8%</text>
+        <text x="100" y="114" text-anchor="middle" font-family="Outfit, sans-serif" font-size="9" fill="#5E7A96">ahorro promedio</text>
+      </svg>
+      <div class="pie-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#0B1521"></div><span class="legend-label">Gastos varios</span><span class="legend-pct">48%</span></div>
+        <div class="legend-item"><div class="legend-dot" style="background:#05C48A"></div><span class="legend-label">Alimentación</span><span class="legend-pct">22%</span></div>
+        <div class="legend-item"><div class="legend-dot" style="background:#1E3250"></div><span class="legend-label">Transporte</span><span class="legend-pct">15%</span></div>
+        <div class="legend-item"><div class="legend-dot" style="background:#3A7BD5"></div><span class="legend-label">Ahorro</span><span class="legend-pct">8%</span></div>
+        <div class="legend-item"><div class="legend-dot" style="background:#E8C84A"></div><span class="legend-label">Ocio</span><span class="legend-pct">7%</span></div>
+      </div>
+    </div>
+
+    <div class="info-points reveal" style="transition-delay:0.15s">
+      <div class="info-point">
+        <div class="ip-num">01</div>
+        <div>
+          <div class="ip-title">El ahorro promedio juvenil es críticamente bajo</div>
+          <p class="ip-desc">Solo el 8% del ingreso de un joven latinoamericano promedio se destina al ahorro. Los expertos recomiendan mínimo el 20% para construir una base financiera sólida.</p>
+        </div>
+      </div>
+      <div class="info-point">
+        <div class="ip-num">02</div>
+        <div>
+          <div class="ip-title">El gasto impulsivo domina el presupuesto</div>
+          <p class="ip-desc">Casi la mitad del gasto joven se clasifica como "varios", lo que indica ausencia de planificación. Un presupuesto básico puede reducir este rubro hasta un 30%.</p>
+        </div>
+      </div>
+      <div class="info-point">
+        <div class="ip-num">03</div>
+        <div>
+          <div class="ip-title">La brecha entre saber y hacer es el problema real</div>
+          <p class="ip-desc">El 71% de los jóvenes conoce la importancia de ahorrar, pero solo el 8% lo hace de forma consistente. La educación financiera práctica cierra esa brecha.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTICIAS -->
+<section id="noticias">
+  <div class="section-rule reveal"><div class="rule-line"></div><span class="rule-label">Actualidad financiera</span><div class="rule-line"></div></div>
+  <h2 class="section-headline reveal">El mundo económico<br>que te afecta.</h2>
+  <p class="section-intro reveal">Noticias y análisis sobre economía, tecnología financiera y mercados, explicados de forma clara para estudiantes.</p>
+
+  <div class="news-layout reveal">
+    <div class="news-main">
+
+      <div class="news-article">
+        <div class="art-meta">
+          <span class="art-cat">Economía</span>
+          <span class="art-sep"></span>
+          <span class="art-date">Mayo 2026</span>
+        </div>
+        <div class="art-title">La inflación y cómo proteger tus ahorros cuando los precios suben</div>
+        <p class="art-excerpt">La inflación es uno de los fenómenos económicos más importantes que debes entender. Cuando los precios suben, el poder adquisitivo de tu dinero cae. Un billete de $100 hoy comprará menos cosas en un año si la inflación es del 5%. Por eso, guardar dinero en efectivo a largo plazo no es la estrategia más inteligente: necesitas que tu dinero rinda por encima de la inflación.</p>
+        <span class="art-read-more">Leer más →</span>
+      </div>
+
+      <div class="news-article">
+        <div class="art-meta">
+          <span class="art-cat">Tecnología Financiera</span>
+          <span class="art-sep"></span>
+          <span class="art-date">Mayo 2026</span>
+        </div>
+        <div class="art-title">Inteligencia artificial y empleo: cómo preparar tus finanzas para el futuro laboral</div>
+        <p class="art-excerpt">El avance de la IA está transformando el mercado laboral a una velocidad sin precedentes. Sectores como contabilidad, atención al cliente y logística ya están siendo automatizados. Los expertos no recomiendan alarmarse, sino diversificar habilidades e ingresos. Tener un fondo de emergencia robusto y múltiples fuentes de ingreso se convierte en una estrategia de resiliencia económica más relevante que nunca.</p>
+        <span class="art-read-more">Leer más →</span>
+      </div>
+
+      <div class="news-article">
+        <div class="art-meta">
+          <span class="art-cat">Criptomonedas</span>
+          <span class="art-sep"></span>
+          <span class="art-date">Abril 2026</span>
+        </div>
+        <div class="art-title">Criptomonedas en 2026: qué deberías saber antes de invertir un solo dólar</div>
+        <p class="art-excerpt">El mercado cripto ha madurado pero sigue siendo volátil. Bitcoin tocó nuevos máximos históricos en 2025, pero también experimentó caídas del 40% en cuestión de semanas. Los expertos financieros coinciden: las criptomonedas pueden ser parte de un portafolio diversificado, pero nunca deberían representar más del 5-10% de tu patrimonio y solo con dinero que estés dispuesto a perder completamente.</p>
+        <span class="art-read-more">Leer más →</span>
+      </div>
+
+    </div>
+
+    <div class="news-sidebar">
+      <div class="sidebar-title">Más noticias</div>
+
+      <div class="news-brief">
+        <div class="nb-cat">Bancos</div>
+        <div class="nb-title">Cómo elegir tu primera cuenta bancaria sin pagar comisiones innecesarias</div>
+        <div class="nb-meta">Abr 2026 · 3 min</div>
+      </div>
+
+      <div class="news-brief">
+        <div class="nb-cat">Empleo Joven</div>
+        <div class="nb-title">Freelancing en Ecuador: guía rápida para tributar correctamente desde el inicio</div>
+        <div class="nb-meta">Abr 2026 · 5 min</div>
+      </div>
+
+      <div class="news-brief">
+        <div class="nb-cat">Inversión</div>
+        <div class="nb-title">Fondos indexados: la opción de bajo costo que los grandes inversores recomienda</div>
+        <div class="nb-meta">Mar 2026 · 4 min</div>
+      </div>
+
+      <div class="news-brief">
+        <div class="nb-cat">Deuda</div>
+        <div class="nb-title">La trampa del crédito de consumo: cómo salir si ya estás endeudado</div>
+        <div class="nb-meta">Mar 2026 · 6 min</div>
+      </div>
+
+      <div class="news-brief">
+        <div class="nb-cat">Economía Global</div>
+        <div class="nb-title">Dolarización y economía ecuatoriana: impacto en el ahorro y el poder adquisitivo</div>
+        <div class="nb-meta">Feb 2026 · 7 min</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HÁBITOS -->
+<section id="habitos">
+  <div class="section-rule reveal"><div class="rule-line"></div><span class="rule-label">Buenos hábitos</span><div class="rule-line"></div></div>
+  <h2 class="section-headline reveal">Hábitos que construyen<br>libertad financiera.</h2>
+  <p class="section-intro reveal">No se necesita un salario alto para tener finanzas sanas. Se necesitan hábitos correctos, practicados de forma consistente.</p>
+
+  <div class="habitos-grid reveal" style="transition-delay:0.1s">
+    <div class="habito-cell">
+      <div class="hc-rule"></div>
+      <div class="hc-icon">🎯</div>
+      <div class="hc-title">Define metas financieras concretas</div>
+      <p class="hc-text">Un objetivo vago como "quiero ahorrar" no funciona. "Quiero ahorrar $500 en 6 meses destinando $85 al mes" es un plan. La claridad es el primer paso hacia la acción financiera.</p>
+    </div>
+    <div class="habito-cell">
+      <div class="hc-rule"></div>
+      <div class="hc-icon">📝</div>
+      <div class="hc-title">Registra cada gasto durante un mes</div>
+      <p class="hc-text">El simple acto de anotar lo que gastas cambia tu comportamiento. La mayoría de personas se sorprende al ver cuánto gasta en pequeñas compras cotidianas que suman una cantidad significativa.</p>
+    </div>
+    <div class="habito-cell">
+      <div class="hc-rule"></div>
+      <div class="hc-icon">⏳</div>
+      <div class="hc-title">Aplica la regla de las 24 horas</div>
+      <p class="hc-text">Antes de cualquier compra que no sea básica, espera 24 horas. Este simple hábito elimina la mayoría del gasto impulsivo, que es la principal causa de presupuestos descontrolados en jóvenes.</p>
+    </div>
+    <div class="habito-cell">
+      <div class="hc-rule"></div>
+      <div class="hc-icon">🔄</div>
+      <div class="hc-title">Automatiza tu ahorro mensual</div>
+      <p class="hc-text">Configura una transferencia automática el día que recibes ingresos. Lo que no ves, no lo gastas. La automatización elimina la tentación y convierte el ahorro en un gasto fijo, no en un esfuerzo de voluntad.</p>
+    </div>
+    <div class="habito-cell">
+      <div class="hc-rule"></div>
+      <div class="hc-icon">📚</div>
+      <div class="hc-title">Lee sobre finanzas 15 minutos al día</div>
+      <p class="hc-text">El conocimiento financiero es acumulativo. 15 minutos diarios de lectura sobre economía, inversión o finanzas personales te ponen en el top 5% de educación financiera en menos de un año.</p>
+    </div>
+    <div class="habito-cell">
+      <div class="hc-rule"></div>
+      <div class="hc-icon">🚫</div>
+      <div class="hc-title">Evita compararte con el estilo de vida ajeno</div>
+      <p class="hc-text">Las redes sociales muestran gastos, no patrimonios. La trampa de "lifestyle inflation" —gastar más al ganar más— es el mayor obstáculo para la libertad financiera. Tu referencia eres tú mismo, no los demás.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FRASE FINAL -->
+<section id="frase">
+  <blockquote class="frase-quote reveal">
+    "No es cuánto ganas lo que determina tu futuro financiero. Es cuánto guardas, cómo lo haces crecer y cuándo empiezas."
+  </blockquote>
+  <p class="frase-attr reveal" style="transition-delay:0.15s">— Principio fundamental de las finanzas personales</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="#" class="footer-logo">Finanzas<span style="color:var(--green)">.</span>BC</a>
+      <p class="footer-tagline">Educación financiera de calidad para estudiantes de bachillerato. Porque entender el dinero debería ser una materia obligatoria.</p>
+      <div class="social-row">
+        <a href="#" class="soc-btn" title="Instagram">📷</a>
+        <a href="#" class="soc-btn" title="YouTube">▶️</a>
+        <a href="#" class="soc-btn" title="TikTok">🎵</a>
+        <a href="#" class="soc-btn" title="X / Twitter">𝕏</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Temas</div>
+      <ul class="footer-links">
+        <li><a href="#temas">Ahorro inteligente</a></li>
+        <li><a href="#temas">Presupuesto personal</a></li>
+        <li><a href="#temas">Bancos y crédito</a></li>
+        <li><a href="#temas">Inversiones básicas</a></li>
+        <li><a href="#temas">Psicología del dinero</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Herramientas</div>
+      <ul class="footer-links">
+        <li><a href="#simuladores">Calculadora de ahorro</a></li>
+        <li><a href="#simuladores">Interés compuesto</a></li>
+        <li><a href="#simuladores">Simulador de préstamo</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contacto</div>
+      <ul class="footer-links">
+        <li><a href="#">✉ hola@finanzasbc.ec</a></li>
+        <li><a href="#">📍 Ecuador</a></li>
+        <li><a href="#">Acerca del proyecto</a></li>
+        <li><a href="#">Privacidad</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 FinanzasBC · Educación financiera para bachillerato · Ecuador</p>
+    <div class="footer-bottom-links">
+      <a href="#">Términos</a>
+      <a href="#">Privacidad</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── SCROLL REVEAL ── */
+const obs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('vis')), { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+/* ── ACCORDION ── */
+function toggleTopic(row) {
+  const wasOpen = row.classList.contains('open');
+  document.querySelectorAll('.topic-row').forEach(r => r.classList.remove('open'));
+  if (!wasOpen) row.classList.add('open');
+}
+
+/* ── CALC HELPERS ── */
+const fmt = n => '$' + Math.max(0, Math.round(n)).toLocaleString('en-US');
+
+/* Ahorro */
+function calcA() {
+  const m = +document.getElementById('a-monthly').value || 0;
+  const months = +document.getElementById('a-months').value || 1;
+  const r = (+document.getElementById('a-rate').value || 0) / 100 / 12;
+  const total = r === 0 ? m * months : m * ((Math.pow(1+r,months)-1)/r);
+  const contrib = m * months;
+  document.getElementById('a-total').textContent = fmt(total);
+  document.getElementById('a-contrib').textContent = fmt(contrib);
+  document.getElementById('a-interest').textContent = fmt(total - contrib);
+}
+
+/* Interés Compuesto */
+function calcIC() {
+  const cap = +document.getElementById('ic-cap').value || 0;
+  const m = +document.getElementById('ic-monthly').value || 0;
+  const r = (+document.getElementById('ic-rate').value || 0) / 100 / 12;
+  const yrs = +document.getElementById('ic-years').value || 1;
+  const months = yrs * 12;
+  const total = cap * Math.pow(1+r,months) + (r===0 ? m*months : m*((Math.pow(1+r,months)-1)/r));
+  const inv = cap + m * months;
+  document.getElementById('ic-total').textContent = fmt(total);
+  document.getElementById('ic-inv').textContent = fmt(inv);
+  document.getElementById('ic-gen').textContent = fmt(total - inv);
+  document.getElementById('ic-mult').textContent = '×' + (inv > 0 ? (total/inv).toFixed(2) : '1.00');
+}
+
+/* Préstamo */
+function calcP() {
+  const amt = +document.getElementById('p-amount').value || 0;
+  const r = (+document.getElementById('p-rate').value || 0) / 100 / 12;
+  const months = +document.getElementById('p-months').value || 1;
+  const cuota = r===0 ? amt/months : amt * r * Math.pow(1+r,months) / (Math.pow(1+r,months)-1);
+  const total = cuota * months;
+  document.getElementById('p-cuota').textContent = fmt(cuota);
+  document.getElementById('p-total').textContent = fmt(total);
+  document.getElementById('p-cost').textContent = fmt(total - amt);
+}
+
+calcA(); calcIC(); calcP();
+</script>
+</body>
+</html>
